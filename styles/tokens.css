@@ -1,0 +1,61 @@
+/* ==========================================================================
+   BLOQUE 1 · TOKENS DE COLOR Y DISEÑO
+   Paleta estricta "vibra ecológica": SIN rojos ni rosas.
+   ========================================================================== */
+
+:root {
+  /* — Paleta base — */
+  --crema:          #FAF6EC; /* fondo principal: avena / cáscara suave */
+  --blanco:         #FFFFFF; /* tarjetas */
+  --crema-2:        #F2ECD9; /* fondo secundario / tarjetas */
+  --pasto:          #2E8B57; /* verde ecológico principal */
+  --oliva:          #7A9A65; /* verde oliva suave */
+  --hoja:           #A3BE8C; /* verde hoja claro */
+  --limon:          #84CC16; /* acentos juguetones y badges */
+  --yema:           #FACC15; /* resaltados, alertas, chispas */
+  --cascara:        #9A5B2A; /* café cáscara / tierra */
+  --tierra:         #D8B894; /* bordes cálidos, huevo café claro */
+  --huevo:          #FFFDF9; /* blanco huevo: huevos, guantes, zapatos */
+  --tinta:          #143322; /* texto y contornos caricatura */
+
+  /* — Color de cuerpo del Huevito Orgánico — */
+  --huevo-organico: #E6C7A6;
+
+  /* — Tokens semánticos (úsalos en tu página) — */
+  --bg:             var(--crema);
+  --surface:        var(--blanco);
+  --surface-alt:    var(--crema-2);
+  --text:           var(--tinta);
+  --text-suave:     color-mix(in srgb, var(--tinta) 72%, var(--crema));
+  --linea:          var(--tinta);
+  --linea-suave:    var(--tierra);
+  --primario:       var(--pasto);
+  --primario-texto: var(--huevo);
+  --acento:         var(--limon);
+  --alerta:         var(--yema);   /* alertas SIN rojo: amarillo yema */
+  --verificado:     var(--pasto);
+  --impostor:       var(--cascara);
+
+  /* — Tipografía (sin fuentes externas) — */
+  --fuente-titulo:  ui-rounded, "Arial Rounded MT Bold", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --fuente-texto:   "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --fuente-lectura: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+
+  /* — Medidas editoriales del reportaje — */
+  --ancho-texto:    43rem;   /* columna de lectura (~688 px) */
+  --ancho-contenedor: 70rem; /* 1120 px para hero, barra e índice */
+  --alto-barra:     4.25rem; /* barra superior fija */
+
+  /* — Forma, sombra "retro caricatura" y ritmo — */
+  --radio-s:        10px;
+  --radio-m:        18px;
+  --radio-l:        28px;
+  --borde:          3px solid var(--tinta);
+  --sombra-retro:   5px 5px 0 var(--tinta);
+  --sombra-suave:   0 10px 24px color-mix(in srgb, var(--tinta) 14%, transparent);
+  --espacio:        clamp(1rem, 3vw, 2rem);
+
+  /* — Curvas de animación — */
+  --rebote:         cubic-bezier(.34, 1.56, .64, 1);
+  --elastico:       cubic-bezier(.68, -.55, .27, 1.55);
+}

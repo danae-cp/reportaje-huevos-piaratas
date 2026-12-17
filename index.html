@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Huevos orgánicos piratas: un engaño al consumidor</title>
+  <meta name="description" content="Reportaje interactivo sobre huevos que se venden como orgánicos sin certificación comprobable en Jalisco, México. Por Karen Barajas.">
+  <meta name="author" content="Karen Barajas">
+  <meta name="theme-color" content="#FAF6EC">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3.5C21.5 3.5 26.5 11.5 26.5 18.5a10.5 10.5 0 0 1-21 0C5.5 11.5 10.5 3.5 16 3.5Z' fill='%23FACC15' stroke='%23143322' stroke-width='2.4'/%3E%3Cpath d='M7.5 14.5c5-2.6 12-2.6 17 0' fill='none' stroke='%23143322' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/huevitos.css">
+  <link rel="stylesheet" href="styles/reportaje.css">
+</head>
+<body>
+<a class="saltar" href="#contenido" data-ui="ui">Saltar al contenido</a>
+<div class="barra-progreso" aria-hidden="true"><span class="barra-progreso__relleno" data-progreso></span></div>
+
+<header class="barra-sup">
+  <div class="barra-sup__fila">
+    <a class="marca" href="#inicio" aria-label="Huevos orgánicos piratas: volver al inicio">
+      <span class="marca__icono" aria-hidden="true">
+        <svg viewBox="0 0 32 32" focusable="false"><path d="M16 3.5C21.5 3.5 26.5 11.5 26.5 18.5a10.5 10.5 0 0 1-21 0C5.5 11.5 10.5 3.5 16 3.5Z" fill="var(--yema)" stroke="var(--tinta)" stroke-width="2.4"/><path d="M7.5 14.5c5-2.6 12-2.6 17 0" fill="none" stroke="var(--tinta)" stroke-width="2.4" stroke-linecap="round"/><circle cx="20.5" cy="19.5" r="1.6" fill="var(--tinta)"/><path d="M12.5 20c1 1.2 2.4 1.2 3.4 0" fill="none" stroke="var(--tinta)" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      <span class="marca__texto">Huevos <mark>piratas</mark></span>
+    </a>
+    <nav class="menu" aria-label="Capítulos del reportaje">
+      <button class="boton-huevo menu__boton" type="button" aria-expanded="false" aria-controls="menu-panel">Capítulos <span class="menu__flecha" aria-hidden="true">▾</span></button>
+      <div class="menu__panel" id="menu-panel">
+        <div class="asoma asoma--derecha"><div data-huevito="pirata"></div></div>
+        <div class="menu__lista">
+            <a href="#rastro"><span class="menu__num" aria-hidden="true">01</span>Seguir el rastro de la etiqueta</a>
+            <a href="#jalisco"><span class="menu__num" aria-hidden="true">02</span>Jalisco y la producción orgánica</a>
+            <a href="#fraude"><span class="menu__num" aria-hidden="true">03</span>Advierten de fraude alimentario</a>
+            <a href="#autoridad"><span class="menu__num" aria-hidden="true">04</span>Autoridad no reporta sanciones</a>
+            <a href="#camino"><span class="menu__num" aria-hidden="true">05</span>El difícil camino para llamarse orgánico</a>
+            <a href="#vias"><span class="menu__num" aria-hidden="true">06</span>Las dos vías de certificación</a>
+            <a href="#apoyos"><span class="menu__num" aria-hidden="true">07</span>Sin apoyos para quien quiere ser orgánico</a>
+            <a href="#consumidores"><span class="menu__num" aria-hidden="true">08</span>¿Qué buscan los consumidores?</a>
+            <a href="#juego"><span class="menu__num" aria-hidden="true">09</span>Juega: ¿quién es el impostor?</a>
+            <a href="#saber"><span class="menu__num" aria-hidden="true">10</span>¿Cómo saber si el huevo que compras es orgánico?</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="inicio" aria-labelledby="titulo-reportaje">
+  <div class="hero__inner">
+    <div class="hero__textos">
+      <p class="hero__kicker" data-ui="ui">Reportaje interactivo · Jalisco, México</p>
+      <h1 id="titulo-reportaje"><strong>Huevos orgánicos <span class="resalta">piratas</span>: un engaño al consumidor</strong></h1>
+      <ul class="hero__claves">
+        <li>Algunos intentan certificarse pero no lo han logrado</li>
+        <li>Otros venden deliberadamente sin comprobar una certificación</li>
+      </ul>
+      <p class="hero__sumario"><strong>El huevo orgánico se busca como una promesa de salud, ecología o calidad. Sin embargo, en México el término está regulado y para comercializar un producto bajo esa denominación es necesario contar con una certificación. En Jalisco, un estado líder de huevo convencional, actualmente la producción de huevo orgánico certificado es marginal. Al mismo tiempo, en distintos puntos de venta se ofrecen huevos como “orgánicos” que no acreditan su legalidad.</strong></p>
+      <p class="hero__firma"><span class="hero__firma-huevito" aria-hidden="true"></span>Por Karen Barajas</p>
+    </div>
+    <figure class="figura figura--portada">
+  <img src="img/huevos-carton.webp" width="1400" height="735" alt="Charola de cartón con huevos de distintos tonos de cáscara sobre una superficie reflejante; en el reflejo se ven dibujos de huevitos piratas con parches y sombreros." loading="lazy" decoding="async">
+</figure>
+  </div>
+</section>
+
+<section class="reparto" aria-label="Los huevitos del reportaje">
+  <div class="reparto__inner">
+    <p class="reparto__ayuda" data-ui="ui">Toca a los huevitos: cada uno te dice un dato del reportaje.</p>
+    <div class="reparto__escena">
+      <div class="hojas-pos hojas-pos--izq" data-hojas aria-hidden="true"></div>
+      <div class="hojas-pos hojas-pos--der" data-hojas aria-hidden="true"></div>
+      <div class="reparto__item">
+        <div class="huevito--l" data-huevito="organico" data-entrada="izq" data-delay="120"></div>
+        <span class="reparto__nombre" data-ui="ui">Orgánico certificado</span>
+      </div>
+      <div class="reparto__item">
+        <div class="huevito--l" data-huevito="pirata" data-entrada="abajo" data-delay="320"></div>
+        <span class="reparto__nombre" data-ui="ui">Pirata</span>
+      </div>
+      <div class="reparto__item">
+        <div class="huevito--l" data-huevito="convencional" data-entrada="der" data-delay="520"></div>
+        <span class="reparto__nombre" data-ui="ui">Convencional</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main id="contenido">
+  <nav class="indice" aria-label="Contenido del reportaje" data-ui="ui">
+    <p class="indice__titulo"><span class="indice__marca" aria-hidden="true"></span>En este reportaje</p>
+    <ol class="indice__lista">
+      <li><a href="#rastro"><span class="indice__num" aria-hidden="true">01</span><span>Seguir el rastro de la etiqueta</span></a></li>
+      <li><a href="#jalisco"><span class="indice__num" aria-hidden="true">02</span><span>Jalisco y la producción orgánica</span></a></li>
+      <li><a href="#fraude"><span class="indice__num" aria-hidden="true">03</span><span>Advierten de fraude alimentario</span></a></li>
+      <li><a href="#autoridad"><span class="indice__num" aria-hidden="true">04</span><span>Autoridad no reporta sanciones</span></a></li>
+      <li><a href="#camino"><span class="indice__num" aria-hidden="true">05</span><span>El difícil camino para llamarse orgánico</span></a></li>
+      <li><a href="#vias"><span class="indice__num" aria-hidden="true">06</span><span>Las dos vías de certificación</span></a></li>
+      <li><a href="#apoyos"><span class="indice__num" aria-hidden="true">07</span><span>Sin apoyos para quien quiere ser orgánico</span></a></li>
+      <li><a href="#consumidores"><span class="indice__num" aria-hidden="true">08</span><span>¿Qué buscan los consumidores?</span></a></li>
+      <li><a href="#juego"><span class="indice__num" aria-hidden="true">09</span><span>Juega: ¿quién es el impostor?</span></a></li>
+      <li><a href="#saber"><span class="indice__num" aria-hidden="true">10</span><span>¿Cómo saber si el huevo que compras es orgánico?</span></a></li>
+    </ol>
+  </nav>
+
+  <article class="reportaje">
+<section class="bloque bloque--entrada" aria-label="Introducción">
+  <div class="flujo">
+<p class="entradilla">En distintos mercados de Jalisco se venden huevos bajo la etiqueta de “orgánicos” sin que los consumidores tengan certeza de que realmente lo son. Durante esta investigación, se documentaron puntos de venta donde los comerciantes los ofrecen como tales, aunque los productos no exhiben una certificación visible y localizable que respalde esa afirmación.</p>
+
+<p>Son las 10 de la mañana de un domingo cualquiera y salgo a recorrer el mercado de alimentos más grande de la ciudad de Guadalajara: la Central de Abastos. Aquí cientos de personas se dan cita para comprar sus víveres semanales o bien los alimentos que necesitan para sus negocios.</p>
+
+<p>A lo largo y ancho de 15 manzanas, se ofrece un festín de colores y aromas —estos últimos no siempre muy agradables— que provienen de una inmensa cantidad y variedad de frutas, verduras y otros alimentos como quesos, cremas, embutidos, conservas, miel y huevo. Este último, es el que tiene mi mayor atención, y observo que se ofrecen distintos “tipos”.</p>
+
+<p>Al preguntar abiertamente a una vendedora si ofrecen huevo orgánico, afirma con una seguridad absoluta que “ese cafecito de ahí” es orgánico. La Ley de Productos Orgánicos en México señala que todo alimento que se comercialice con esta denominación debe estar previamente</p>
+
+<p>certificado y avalado por el Servicio de Sanidad, Inocuidad y Calidad Agroalimentaria (Senasica).</p>
+
+<p>Sin embargo, al menos cinco cremerías y puestos misceláneos me afirman que el huevo rojo que ofrecen es orgánico pero estos productos no tienen un sello o datos de certificación visible que permita comprobar esa afirmación, por lo que se corre el riesgo de adquirir <em>huevo orgánico pirata</em>. Eso sí, el precio es más alto que el huevo convencional: cerca de 20 pesos más por docena.</p>
+
+<figure class="figura figura--grafica">
+  <img src="img/precios-docena.webp" width="1400" height="788" alt="Infografía “Precios promedio por docena”: huevo orgánico certificado $78, huevo orgánico pirata $51 y huevo convencional blanco/rojo $31. Se ofrece en mercados, tianguis y tiendas con un costo promedio de $51 por docena: más barato que el orgánico certificado, pero más caro que el convencional. Fuente: datos recabados de febrero a abril de 2026 de 20 establecimientos distintos de Guadalajara, Tlaquepaque, Zapopan, Tepatitlán y Arandas." loading="lazy" decoding="async">
+</figure>
+
+<p>Este patrón se repite en tianguis, tiendas y otros mercados de diversos municipios de Jalisco; durante este reporteo se documentaron casos en: Guadalajara, Zapopan, Tonalá, Tlaquepaque, Tepatitlán de Morelos y Arandas.</p>
+  </div>
+</section>
+<section class="bloque" id="rastro" aria-labelledby="titulo-rastro">
+  <div class="flujo">
+<h2 id="titulo-rastro"><strong>Seguir el rastro de la etiqueta</strong></h2>
+
+<p>Se revisó la trazabilidad de diversas modalidades y puntos de venta encontrados en distintos sitios del estado, en ello, se observó la forma de comercialización, los empaques y datos de procedencia disponibles para contrastarlos con el Padrón de Productos u Operadores Certificados de Senasica.</p>
+
+<p>Un requisito indispensable para vender un producto como orgánico es tener un certificado, que se obtiene de dos maneras: a través de Empresas Certificadoras o con Sistemas de Certificación Orgánica Participativa. Estas revisan la producción asegurándose de que se cumplieron con los requisitos que establece la ley y pueden portar el distintivo nacional de “Orgánico México”, otros distintivos reconocidos por Senasica, o el código de la certificación del mismo organismo.</p>
+
+<figure class="cita cita--agente">
+  <blockquote><p>“Es muy importante que, como consumidor, primero se asegure de que el producto cuente con un certificado y que este incluya información básica, como el código de certificación del organismo, el código otorgado por el Senasica y el código del operador.” <span class="cita__firma">Aurora Josefina Lobato, Jefa de Operación y Regulación Orgánica en Senasica.</span></p></blockquote>
+</figure>
+
+<div class="video">
+  <a class="video__enlace" href="https://youtu.be/lHteG1Z6GJQ" target="_blank" rel="noopener noreferrer" aria-label="Ver fragmento de video en YouTube (se abre en una pestaña nueva)"><span class="video__icono" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8.5 5.5v13l10.5-6.5z" fill="var(--yema)" stroke="var(--tinta)" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="video__copia"><strong class="video__cta" data-ui="ui">Ver fragmento</strong><span class="video__url">https://youtu.be/lHteG1Z6GJQ</span></span><span class="video__flecha" aria-hidden="true">↗</span></a>
+</div>
+
+<h3 class="tabla-titulo" id="titulo-tabla"><strong>Tabla de reporteo y seguimiento de trazabilidad de huevo que se vende como orgánico (Datos febrero- octubre 2026)</strong></h3>
+
+<div class="tabla-envoltura">
+  <div class="asoma asoma--derecha"><div data-huevito="pirata"></div></div>
+  <div class="tabla-marco">
+    <table class="tabla-trazabilidad" aria-labelledby="titulo-tabla">
+      <thead>
+        <tr><th scope="col">Marca</th><th scope="col">Venta</th><th scope="col">Aparece “orgánico” en etiqueta</th><th scope="col">Trazabilidad / certificación</th><th scope="col">¿Se localizó respaldo de certificación?</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="celda-marca" data-label="Marca">Huevo Clara Vida</td><td data-label="Venta">Arandas</td><td data-label="Aparece “orgánico” en etiqueta"><span class="badge badge--si">Sí</span></td><td data-label="Trazabilidad / certificación">Datos de granja, pero sin lote ni caducidad. Sin sello ni registro en Padrón.</td><td data-label="¿Se localizó respaldo de certificación?"><span class="badge badge--no">No localizado</span></td></tr>
+        <tr><td class="celda-marca" data-label="Marca">La granjita familiar huevos orgánicos</td><td data-label="Venta">Mercado de Abastos, Guadalajara</td><td data-label="Aparece “orgánico” en etiqueta">No, pero el término “orgánico” aparece en una lona del punto de venta.</td><td data-label="Trazabilidad / certificación">Venta directa; muestra proceso de producción. Sin sello ni registro en Padrón.</td><td data-label="¿Se localizó respaldo de certificación?"><span class="badge badge--no">No localizado</span></td></tr>
+        <tr><td class="celda-marca" data-label="Marca">Aires del Campo</td><td data-label="Venta">Walmart, Tepatitlán de Morelos</td><td data-label="Aparece “orgánico” en etiqueta"><span class="badge badge--si">Sí</span></td><td data-label="Trazabilidad / certificación">Sello “Orgánico México” y registro en Padrón.</td><td data-label="¿Se localizó respaldo de certificación?"><span class="badge badge--si">Sí localizado</span></td></tr>
+        <tr><td class="celda-marca" data-label="Marca">Murlota</td><td data-label="Venta">Fresko, Guadalajara</td><td data-label="Aparece “orgánico” en etiqueta"><span class="badge badge--si">Sí</span></td><td data-label="Trazabilidad / certificación">Sello “Orgánico México” y registro en Padrón.</td><td data-label="¿Se localizó respaldo de certificación?"><span class="badge badge--si">Sí localizado</span></td></tr>
+        <tr><td class="celda-marca" data-label="Marca">Huevo Puente Grande</td><td data-label="Venta">Puente Grande, Tonalá</td><td data-label="Aparece “orgánico” en etiqueta"><span class="badge badge--si">Sí</span></td><td data-label="Trazabilidad / certificación">Redes sociales y venta a domicilio. Sin sello ni registro en Padrón.</td><td data-label="¿Se localizó respaldo de certificación?"><span class="badge badge--no">No localizado</span></td></tr>
+        <tr><td class="celda-marca" data-label="Marca">Granja Avícola Vicko</td><td data-label="Venta">Tianguis y redes sociales, Zapopan</td><td data-label="Aparece “orgánico” en etiqueta"><span class="badge badge--si">Sí</span></td><td data-label="Trazabilidad / certificación">Solo marca y redes sociales. Sin sello ni registro en Padrón.</td><td data-label="¿Se localizó respaldo de certificación?"><span class="badge badge--no">No localizado</span></td></tr>
+        <tr><td class="celda-marca" data-label="Marca">Campo Vivo</td><td data-label="Venta">Chedraui Select, Zapopan</td><td data-label="Aparece “orgánico” en etiqueta"><span class="badge badge--si">Sí</span></td><td data-label="Trazabilidad / certificación">Sello “Orgánico México”, lote y registro en Padrón.</td><td data-label="¿Se localizó respaldo de certificación?"><span class="badge badge--si">Sí localizado</span></td></tr>
+        <tr><td class="celda-marca" data-label="Marca">Huevo a granel (sin marca)</td><td data-label="Venta">Mercado de Abastos, Guadalajara</td><td data-label="Aparece “orgánico” en etiqueta">No, el término “orgánico” se utiliza al ofrecerlo al consumidor, aunque no aparece en un empaque.</td><td data-label="Trazabilidad / certificación">Se ofrece como “orgánico”, sin empaque, datos de procedencia ni sello.</td><td data-label="¿Se localizó respaldo de certificación?"><span class="badge badge--no">No localizados</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<p>El resultado muestra dos realidades: los productos cuya certificación sí pudo ser localizada y aquellos que se presentan como orgánicos pero cuya certificación no se localizó. Esto dificulta que las y los consumidores puedan comprobar si están pagando por un producto verdaderamente orgánico.</p>
+
+<h2 class="h2-hallazgo">El huevo orgánico rastreado, llega de otros estados, así lo muestran los datos de las marcas Aires del Campo, Murlota y Campo Vivo, que cuentan con datos de certificación y aparecen en el Padrón de Senasica. Sin embargo, estas empresas avícolas tienen registro de producción en otras entidades como Morelos, Ciudad de México y Veracruz.</h2>
+
+<h2 class="h2-hallazgo">Por otro lado, se observaron cinco marcas que se venden como “orgánicas”, pero los datos no permiten comprobar la certificación. De estas, tres presumían que la producción era  proveniente de Jalisco, mientras que en los otros casos, ni siquiera se transparenta la procedencia del producto.</h2>
+
+<p>Esto implica que dentro de la falta de certificación existe otra incertidumbre para las y los consumidores: no se sabe de dónde proviene el alimento que compran y por ende, es más difícil corroborar si se tuvo un buen manejo del producto previo a su compra.</p>
+  </div>
+</section>
+<section class="bloque" id="jalisco" aria-labelledby="titulo-jalisco">
+  <div class="flujo">
+<h2 id="titulo-jalisco"><strong>Jalisco produce millones de huevos, pero muy poco certificado como orgánico</strong></h2>
+
+<p>Jalisco es el estado líder en la producción de huevo convencional en México. Produce anualmente más de 1.7 millones de toneladas de este alimento y concentra más de la mitad de la producción nacional. Pero cuando de producción orgánica se trata, el panorama cambia por completo.</p>
+
+<figure class="figura figura--grafica">
+  <img src="img/jalisco-produccion-huevo.webp" width="1400" height="788" alt="Gráfica circular “Jalisco: el primer lugar nacional de producción de huevo”: Jalisco 51.56%, Puebla 14.32%, Sonora 5.90%, Yucatán 4.76%, San Luis Potosí 4.12%, Nuevo León 2.79%, Sinaloa 2.33% y Otros 9.41%. Fuente: Secretaría Agricultura, 2025." loading="lazy" decoding="async">
+</figure>
+
+<p>En México y muchos países del mundo, la producción orgánica está regulada por ley para garantizar a las y los consumidores que su compra corresponde a un alimento con esas características, en el caso de nuestro país, la instancia que lo regula es Senasica.</p>
+
+<figure class="cita cita--destacada">
+  <blockquote><p><em>“La principal diferencia respecto a un producto convencional es que, en la agricultura orgánica, se cuida mucho el uso de los recursos naturales, el uso adecuado del agua, se promueve la biodiversidad genética y biológica, y también se consideran los aspectos sociales, económicos y ecológicos de la producción.” Señala la funcionaria</em> Aurora Josefina Lobato.</p></blockquote>
+</figure>
+
+<div class="video">
+  <a class="video__enlace" href="https://youtu.be/D6-f5CzEmT8?si=vp9VESTqgfpYbAhQ" target="_blank" rel="noopener noreferrer" aria-label="Ver fragmento de video en YouTube (se abre en una pestaña nueva)"><span class="video__icono" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8.5 5.5v13l10.5-6.5z" fill="var(--yema)" stroke="var(--tinta)" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="video__copia"><strong class="video__cta" data-ui="ui">Ver fragmento</strong><span class="video__url">https://youtu.be/D6-f5CzEmT8?si=vp9VESTqgfpYbAhQ</span></span><span class="video__flecha" aria-hidden="true">↗</span></a>
+</div>
+
+<p>Con ello queda claro que la diferencia productiva entre la convencional y la orgánica es amplia, por lo que el término no debe tomarse a la ligera.</p>
+
+<p>Volviendo al contraste productivo del huevo en Jalisco, entre el 2020 y abril de 2026 (fecha de última actualización), el estado tuvo una producción aproximada de huevo orgánico certificado de 17 toneladas, de acuerdo a datos proporcionados en respuesta a la solicitud de transparencia con folio 340028300037326.</p>
+
+<p>Además, el organismo comparte que en el 2026 en Jalisco, sólo un operador cuenta con certificación orgánica (a través de empresa certificadora), se trata de Andres Rosas Rayas. Con la intención de contar con su voz en este reportaje se le solicitó entrevista a través de su tienda INDOMITUS pero no se obtuvo respuesta favorable.</p>
+
+<figure class="figura figura--grafica">
+  <img src="img/jalisco-huevo-organico.webp" width="1400" height="788" alt="Gráfica de barras “Jalisco: el penúltimo estado de los que producen huevo orgánico certificado”, en toneladas: Morelos 51,655; Puebla 33,498; Querétaro 4,673; Hidalgo 1,495; CDMX 833; Chiapas 600; Veracruz 349; Nuevo León 49; Michoacán 35; Coahuila 23; Jalisco 17; Oaxaca 4. Fuente: Servicio Nacional de Sanidad, Inocuidad y Calidad Agroalimentaria, datos 2020-2026." loading="lazy" decoding="async">
+</figure>
+
+<p>El contraste es difícil de ignorar: A través de la Secretaría de Agricultura Federal, Jalisco reporta 570 mil toneladas de huevo convencional producido de enero a abril del 2026 mientras que en ese mismo periodo Senasica registra menos de 3 toneladas de huevo orgánico certificado; es decir, el 0.00052% de la producción.</p>
+
+<p>Esto no significa que en Jalisco no pueda comercializarse más huevo orgánico producido en otra entidad. La pregunta es ¿qué productos que se venden como orgánicos tienen realmente un respaldo de certificación y cuáles no pueden acreditarlo? Esa es la pregunta que responde este reportaje.</p>
+
+<aside class="cifras" aria-label="Cifras del reportaje" data-ui="cifras">
+  <p class="cifras__titulo">Cifras del reportaje</p>
+  <div class="cifras__grid">
+    <div class="cifra">
+      <p class="cifra__num"><span data-contador data-hasta="51.56" data-decimales="2" data-sufijo="%">51.56%</span></p>
+      <p class="cifra__label">de la producción nacional de huevo en México corresponde a Jalisco</p>
+      <p class="cifra__fuente">Gráfica del reportaje · Secretaría Agricultura, 2025</p>
+    </div>
+    <div class="cifra">
+      <p class="cifra__num"><span data-contador data-hasta="17" data-sufijo=" toneladas">17 toneladas</span></p>
+      <p class="cifra__label">de huevo orgánico certificado produjo Jalisco entre 2020 y abril de 2026</p>
+      <p class="cifra__fuente">Solicitud de transparencia · folio 340028300037326</p>
+    </div>
+    <div class="cifra">
+      <p class="cifra__num"><span data-contador data-hasta="0.00052" data-decimales="5" data-sufijo="%">0.00052%</span></p>
+      <p class="cifra__label">de la producción estatal de enero a abril de 2026 fue huevo orgánico certificado</p>
+      <p class="cifra__fuente">Senasica y Secretaría de Agricultura Federal</p>
+    </div>
+    <div class="cifra">
+      <p class="cifra__num"><span data-contador data-hasta="20" data-prefijo="+" data-sufijo=" pesos">+20 pesos</span></p>
+      <p class="cifra__label">más por docena que el huevo convencional cuesta el huevo que se ofrece como orgánico sin certificación visible</p>
+      <p class="cifra__fuente">Precio referido en el reportaje</p>
+    </div>
+  </div>
+</aside>
+  </div>
+</section>
+<section class="bloque" id="fraude" aria-labelledby="titulo-fraude">
+  <div class="flujo">
+<h3 id="titulo-fraude"><strong>Advierten de fraude alimentario</strong></h3>
+
+<p>La Ley de Productos Orgánicos señala que comercializar o etiquetar alimentos como “orgánicos” sin cumplir con la certificación constituye una infracción legal sancionada con multas de 5,000 a 15,000 veces el salario mínimo es decir, hasta 4.7 millones de pesos, además de posibles responsabilidades por daños a la salud, el medio ambiente o terceros.</p>
+
+<aside class="destaque-cifra" aria-label="Dato destacado" data-ui="cifras">
+  <p class="destaque-cifra__num"><span data-contador data-prefijo="Hasta " data-hasta="4.7" data-decimales="1" data-sufijo=" millones de pesos">Hasta 4.7 millones de pesos</span></p>
+  <p class="destaque-cifra__texto">de multa: comercializar o etiquetar alimentos como “orgánicos” sin cumplir con la certificación se sanciona con 5,000 a 15,000 veces el salario mínimo.</p>
+</aside>
+
+<p>Edgar Pulido Chávez, especialista en Medicina, Sanidad y Producción Animal y Ciencia de los Alimentos y director del Centro de Estudios para la Agricultura, la Alimentación y la Crisis Climática del Centro Universitario de los Altos (CEAACC) de la Universidad de Guadalajara (UdeG), señala la venta de huevo “orgánico” sin certificación como un fraude alimentario.</p>
+
+<p class="video-frag"><span class="video-frag__texto">Fragmento de entrevista:</span> <a class="video__enlace video__enlace--linea" href="https://youtu.be/qHCrCriYIjE?si=6Z2LzVZOfbQ1EocG" target="_blank" rel="noopener noreferrer" aria-label="Ver fragmento de video en YouTube (se abre en una pestaña nueva)"><span class="video__icono" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8.5 5.5v13l10.5-6.5z" fill="var(--yema)" stroke="var(--tinta)" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="video__copia"><strong class="video__cta" data-ui="ui">Ver fragmento</strong><span class="video__url">https://youtu.be/qHCrCriYIjE?si=6Z2LzVZOfbQ1EocG</span></span></a></p>
+
+<figure class="cita">
+  <blockquote><p><em>“Te están vendiendo algo a un mayor precio porque supuestamente tiene un plus, y eso no está ocurriendo. Es un fraude alimentario.”</em></p></blockquote>
+</figure>
+
+<p>Si bien la Ley no lo tipifica en esos términos, la normativa es clara con lo que es o no es un producto orgánico en México y las personas que buscan estos esquemas de producción tienen el derecho a que se les garantice su compra. Si se tiene duda o se cree que la compra no corresponde a lo que se señala en el etiquetado se puede reportar ante la Procuraduría Federal del Consumidor (Profeco) o directamente en Senasica.</p>
+  </div>
+</section>
+<section class="bloque" id="autoridad" aria-labelledby="titulo-autoridad">
+  <div class="flujo">
+<h3 id="titulo-autoridad"><strong>Autoridad no reporta procedimientos ni sanciones en Jalisco</strong></h3>
+
+<p>La Secretaría de Agricultura Federal, a través del Senasica, es la instancia encargada de “La aplicación, interpretación y vigilancia” de la operación orgánica del país, como lo señala el Artículo 3ro, de los Lineamientos para la Operación Orgánica de la Ley de Productos Orgánicos. Esta dependencia, debe trabajar en coadyuvancia con otros organismos federales como la Profeco.</p>
+
+<p>Pese a esto, a través de una solicitud de Transparencia (folio 340028300037426), Senasica, señaló que <em>“no fue localizado ningún antecedente y/o información de procedimientos administrativos relacionados con la producción, comercialización o etiquetado de huevo como  “orgánico” sin certificación en el país, en el periodo de interés”.</em></p>
+
+<p>En el mismo sentido se declaró no localizar denuncias ni antecedentes y/o información de multas o sanciones impuestas en los últimos 20 años en el país.</p>
+
+<p>También vía transparencia (folio 340024500011926), se pidió a la Profeco cuenta de reportes y sanciones sobre el tema a lo que respondió haber recibido 3 denuncias por venta de huevo orgánico sin certificación a nivel nacional, ninguna de ellas en Jalisco.</p>
+
+<p>Al solicitar más detalles sobre estas vía transparencia se externó que la Dirección General de Verificación y Defensa de la Confianza atendió solo dos de estas y que los resultados de las denuncias son información reservada ya que “los mismos corresponden a procedimientos administrativos que a la fecha de la presente solicitud no se encuentran <em>firmes</em>.” En esta segunda solicitud se abarcó el periodo conformado desde febrero del 2006 (existencia de la Ley) al 01 de octubre de 2026.</p>
+
+<p>Aunado a esto se compartió el Anexo 340024500077626 donde se observa que dos de las denuncias fueron realizadas en CDMX a tiendas Soriana y en la marcada con el folio 0015724-2025 se aprecian los nombres de las marcas Aires del Campo (de Grupo Herdez) y Campo Vivo.  Sin embargo, el archivo no señala el dictamen, por lo que se desconoce si los denunciados incumplieron o no con la normativa.</p>
+
+<p class="nota-fuente"><em>Anexo de la Dirección General de Verificación y Defensa de la Confianza de Profeco No. 340024500077626</em></p>
+
+<p>El contraste entre las declaraciones de Senasica, muestra una falta de comunicación y coordinación interinstitucional. Y pese a lo observado con la venta de huevo “orgánico” sin certificación, las prácticas de venta continúan sin sanciones reportadas.</p>
+
+<p>Esto nos hace pensar en dos posibilidades que se suman, la primera que las personas no están denunciando el incumplimiento de la normativa, probablemente por desconocimiento de la misma; y la segunda, que la autoridad no está vigilando para detectar y corregir oportunamente esta problemática.</p>
+  </div>
+</section>
+<section class="bloque" id="camino" aria-labelledby="titulo-camino">
+  <div class="flujo">
+<h3 id="titulo-camino"><strong>El difícil camino para llamarse orgánico y la competencia desleal</strong></h3>
+
+<p>Producir en esquema orgánico implica múltiples requerimientos y especificaciones. En ello profundiza la productora María de Jesús Bernardo, quien pertenece a un Sistema de Certificación Orgánica Participativa (SCOP) aprobado por Senasica: <em>El Jilote</em>.</p>
+
+<p>Ella tiene su granja ubicada en Ixtlahuacán de los Membrillos y está certificada de producción orgánica bajo el SCOP, entre los alimentos que generan está el huevo, lo que la convierte en la segunda productora certificada que identificó esta investigación en el estado de Jalisco. Sin embargo, confiesa que su producción de huevo orgánico es menor, ya que cuenta con sólo 50 gallinas ponedoras.</p>
+
+<figure class="cita">
+  <blockquote><p><em>“Para poder producir huevo o un producto animal, tú necesitas tener primero establecida tu producción orgánica vegetal. Si no tienes establecida en tu rancho la producción orgánica vegetal, no puedes ponerte a producir un alimento animal, porque la ley te exige que des alimentación orgánica, a menos que la compres con un productor que esté certificado y que esa alimentación esté avalada. Pero es muy difícil conseguir una pastura orgánica, por ejemplo…” <span class="cita__etiqueta">Audio de cita</span></em></p></blockquote>
+</figure>
+
+<p>Otro reto para quienes buscan producir orgánico y certificarse, es la comercialización deshonesta como el caso de los <em>huevos orgánicos piratas</em> (aquellos que se venden sin certificación que avale su procedencia o producción).</p>
+
+<figure class="cita cita--doble cita--video">
+  <blockquote>
+    <p><em>“Nos ha tocado ver que los pequeños agricultores hacen un esfuerzo abismal para poder producir de manera ecológica y mucha gente, en esos espacios, se aprovecha de sus esfuerzos.</em></p>
+    <p><em>(...)Muchos productores se están desanimando y dejando de sembrar, porque dicen: ‘es lo mismo, compro aquí en el mercado de abastos, lo vendo como ecológico y la gente no reclama nada; incluso lo puedo dar más caro’.”</em></p>
+  </blockquote>
+  <div class="video">
+  <a class="video__enlace" href="https://youtube.com/shorts/0-6reYsPL4E?feature=share" target="_blank" rel="noopener noreferrer" aria-label="Ver fragmento de video en YouTube (se abre en una pestaña nueva)"><span class="video__icono" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8.5 5.5v13l10.5-6.5z" fill="var(--yema)" stroke="var(--tinta)" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="video__copia"><strong class="video__cta" data-ui="ui">Ver fragmento</strong><span class="video__url">https://youtube.com/shorts/0-6reYsPL4E?feature=share</span></span><span class="video__flecha" aria-hidden="true">↗</span></a>
+</div>
+</figure>
+
+<p>Por su parte, Ana Becerra, quien es parte del comité de El Jilote, maestra en Ciencias en Agroecología, Ingeniera ambiental integrante de la RASA-CEFAS, con trabajo en asociaciones de defensa en torno a agua, agricultura, territorios y comunidad, y asesora de transición agroecológica; comparte el valor de la trazabilidad en los productos que se adquieren y la importancia de que las personas tengan espacios de compra y estén informados.</p>
+
+<figure class="cita">
+  <blockquote><p><em>“Lamentablemente sí ha habido muchos engaños hacia los consumidores, justo de venderles gato por liebre. Esa es una de las intenciones (en El Jilote) de generar estos espacios de confianza y cercanía. Sí es posible, hacer preguntas sobre la producción. Habría que tener un poco de noción, por ejemplo, de dónde los traen, cómo los crían, de qué los alimentan o qué avala que sean orgánicos.(...)  se tiene que pedir que haya un medio de trazabilidad.” <span class="cita__etiqueta">Audio de cita</span></em></p></blockquote>
+</figure>
+
+<p>La comercialización justa es un problema al que se enfrentan constantemente quienes producen en esquemas orgánicos, María de Jesús, por ejemplo, comparte que ya no le es rentable ir cada semana a vender sus productos a la Zona Metropolitana de Guadalajara, por lo que se concentran principalmente en Ixtlahuacán de los Membrillos.</p>
+  </div>
+</section>
+<section class="bloque" id="vias" aria-labelledby="titulo-vias">
+  <div class="flujo">
+<h3 id="titulo-vias"><strong>Las dos vías de certificación ¿cuál es más viable para pequeñas granjas?</strong></h3>
+
+<p>La escasez de avicultoras y avicultores certificados en huevo orgánico se puede explicar, en parte, por los altos costos de producción y certificación, esto último puede costar en empresas certificadoras como mínimo entre 25 mil y 30 mil pesos, de acuerdo con lo señalado por Esteban Niaves, gerente comercial de Ecocert, un organismo de certificación privado que cuenta con autorización de Senasica.</p>
+
+<figure class="cita">
+  <blockquote><p><em>“Yo te diría que el suelo debe estar entre los 25 mil y 30 mil pesos para estar certificados. Puede que existan cotizaciones en 15 mil, pero al final el productor termina pagando mucho más y se van acercando, más o menos, a entre 25 y 30 mil pesos por certificación de operación.”</em></p></blockquote>
+</figure>
+
+<div class="video">
+  <a class="video__enlace" href="https://youtu.be/SfbfeSj-1Bs?si=HpSt3IqWQufqqFG7" target="_blank" rel="noopener noreferrer" aria-label="Ver fragmento de video en YouTube (se abre en una pestaña nueva)"><span class="video__icono" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8.5 5.5v13l10.5-6.5z" fill="var(--yema)" stroke="var(--tinta)" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="video__copia"><strong class="video__cta" data-ui="ui">Ver fragmento</strong><span class="video__url">https://youtu.be/SfbfeSj-1Bs?si=HpSt3IqWQufqqFG7</span></span><span class="video__flecha" aria-hidden="true">↗</span></a>
+</div>
+
+<p>Producir bajo criterios orgánicos no basta. Para vender legalmente con esa etiqueta, también hay que pagar, documentar procesos, recibir inspecciones y sostener una certificación que se debe renovar cada cierto tiempo; todo ello puede quedar fuera del alcance de pequeños productores, por gastos como el servicio de una empresa certificadora.</p>
+
+<p>A nivel nacional, la producción de huevo orgánico es significativamente menor que la convencional; de acuerdo con datos de Senasica, no alcanza ni el 1% del total, lo que demuestra una oferta muy limitada en el país.</p>
+
+<p>Del otro lado del panorama, Irene Bonilla, productora de huevo agroecológico en Poncitlán (un enfoque productivo que combina principios ecológicos y sociales, muy similares al orgánico) comparte algunas de las razones por las que no se ha certificado como orgánico ante el Senasica.</p>
+
+<p>Señala que inicialmente sí era su intención, pero su pequeña distribución y la falta de exigencia por parte de los compradores les ha dejado la certificación fuera de prioridad; además señala que es muchísimo trabajo y su carga laboral actual no se lo permitiría.</p>
+
+<figure class="cita">
+  <blockquote><p><em>“Cuando empezamos sí queríamos hacerlo, pero nosotros siempre les decimos a los consumidores que nuestra mejor certificación es su aprobación y su visita. (...)Y como ya no nos da la vida para hacer una certificación más —porque es muchísimo trabajo; mis respetos para quienes lo logran—, no es algo que esté en nuestro horizonte inmediato.” <span class="cita__firma">Febrero 2026</span></em></p></blockquote>
+</figure>
+
+<div class="video">
+  <a class="video__enlace" href="https://youtu.be/eSbgKbt6kFw" target="_blank" rel="noopener noreferrer" aria-label="Ver fragmento de video en YouTube (se abre en una pestaña nueva)"><span class="video__icono" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8.5 5.5v13l10.5-6.5z" fill="var(--yema)" stroke="var(--tinta)" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="video__copia"><strong class="video__cta" data-ui="ui">Ver fragmento</strong><span class="video__url">https://youtu.be/eSbgKbt6kFw</span></span><span class="video__flecha" aria-hidden="true">↗</span></a>
+</div>
+
+<p>Si bien, la certificación a través de empresas representa un reto financiero para pequeños avicultores, los SCOP, son una alternativa más viable, ya que los costos suelen ser menores. Recientemente, el Senasica aprobó en Jalisco a <em>El Jilote SPG, A.C.</em> bajo el esquema de certificación participativa, que tienen un enfoque más social y se componen por un comité de personas técnicas, productoras y académicas que acompañan y avalan la parcela o granja.</p>
+
+<p>Ana Becerra señala que un costo base mínimo para una certificación orgánica a través de <em>El Jilote</em> puede partir de los 4 mil 500 pesos, una cantidad significativamente menor a los esquemas empresariales.</p>
+
+<figure class="cita">
+  <blockquote><p><em>“Es variable, dependiendo del tamaño de la unidad productiva, de la complejidad que tenga, del número de parcelas y de otras cosas. Digamos que, entre los costos más económicos que pudiéramos encontrar, son unos 4 mil 500 pesos. Es barato y podemos buscar acuerdos con los productores para que puedan ir pagando en plazos u otros acuerdos, con tal de facilitar el proceso.”  <span class="cita__etiqueta">Audio de cita</span></em></p></blockquote>
+</figure>
+
+<p>El Jilote es pionero y único en el estado de Jalisco, de hecho, a nivel nacional sólo son cuatro los SCOP autorizados ante Senasica, y los otros se ubican en Puebla, San Luis Potosí y Ciudad de México.</p>
+
+<figure class="figura figura--documento">
+  <img src="img/padron-el-jilote.webp" width="602" height="359" alt="Captura del “Padrón de Sistemas Reconocidos para Aplicar la Certificación Orgánica Participativa de Productos Orgánicos de la Producción Familiar y/o de los Pequeños Productores Organizados”, de Agricultura y Senasica, con el registro de El Jilote SPG, A.C." loading="lazy" decoding="async">
+</figure>
+  </div>
+</section>
+<section class="bloque" id="apoyos" aria-labelledby="titulo-apoyos">
+  <div class="flujo">
+<h3 id="titulo-apoyos"><strong>Sin apoyos para quien quiere ser orgánico</strong></h3>
+
+<p>La productora María de Jesús lamenta la falta de apoyos por parte de los gobiernos para quienes producen en esquemas agroecológicos y orgánicos.</p>
+
+<figure class="cita cita--doble">
+  <blockquote>
+    <p><em>“Queremos producir alimentos limpios, alimentos sanos, en donde la población pueda tener acceso a ese tipo de alimentos. Eso es lo principal, pero sí es muy complicado y muy difícil.</em></p>
+    <p><em>Porque ahorita el gobierno no tiene un programa nacional, ni estatal ni local para producir o incentivar la agricultura orgánica, ecológica y local. No hay un programa que incentive a los pequeños productores”</em> Lamenta María de Jesús.</p>
+  </blockquote>
+</figure>
+
+<p class="video-rotulo">Fragmento de entrevista María de Jesús Bernardo</p>
+
+<div class="video">
+  <a class="video__enlace" href="https://youtube.com/shorts/TBPFKTlwCec?feature=share" target="_blank" rel="noopener noreferrer" aria-label="Ver fragmento de video en YouTube (se abre en una pestaña nueva)"><span class="video__icono" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8.5 5.5v13l10.5-6.5z" fill="var(--yema)" stroke="var(--tinta)" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="video__copia"><strong class="video__cta" data-ui="ui">Ver fragmento</strong><span class="video__url">https://youtube.com/shorts/TBPFKTlwCec?feature=share</span></span><span class="video__flecha" aria-hidden="true">↗</span></a>
+</div>
+
+<p>Y en efecto, de acuerdo con solicitudes de información realizadas a Agricultura Federal; La Secretaría de Agricultura y Desarrollo Rural del Gobierno de Jalisco; y Senasica; los programas de apoyo que tienen no diferencian entre producción convencional y orgánica en el sector avícola.</p>
+
+<p>Por otro lado, la Comisión Nacional de Áreas Naturales Protegidas (CONANP), organismo federal encargado de la conservación ambiental, es la única institución nacional (detectada en esta investigación) que cuenta con un programa de apoyo a la certificación orgánica. No obstante, del 2019 a febrero de 2026, estos apoyos se han concentrado sólo en Chiapas, según información otorgada en respuesta a la solicitud de transparencia con folio 340008300009926.</p>
+  </div>
+</section>
+<section class="bloque" id="consumidores" aria-labelledby="titulo-consumidores">
+  <div class="flujo">
+<h3 id="titulo-consumidores"><strong>¿Qué buscan los consumidores?</strong></h3>
+
+<p>Al preguntar a las personas consumidoras cuál es el motivante para adquirir productos orgánicos y en qué se fijan al momento de comprar;  la principal  respuesta fue la salud, ya que los perciben como alimentos más naturales, libres de químicos y beneficiosos para el cuerpo.</p>
+
+<p>Sin embargo, la confianza en estos productos no suele construirse a partir de certificaciones, sino en el mejor de los casos, preguntando sobre los métodos de cultivo o conociendo a los vendedores. Pero algo que resulta una constante, es la confusión entre conceptos “orgánico”, “natural”, “agroecológico” o “libre de químicos”, utilizados frecuentemente como sinónimos.</p>
+
+<figure class="cita">
+  <blockquote><p><em>“Primero le pregunto a la persona que está vendiendo los productos cómo los cultiva, de qué manera los hacen, dónde los producen y cómo los distribuyen. Yo supongo que las personas que venden aquí sí hablan con la verdad. Entonces, tomo eso como una certeza y, a partir de eso, empiezo a consumir los productos.” <span class="cita__firma">- Fernando Tejeda</span></em></p></blockquote>
+</figure>
+
+<div class="video">
+  <a class="video__enlace" href="https://youtube.com/shorts/iilU1eFCvqE?feature=share" target="_blank" rel="noopener noreferrer" aria-label="Ver fragmento de video en YouTube (se abre en una pestaña nueva)"><span class="video__icono" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8.5 5.5v13l10.5-6.5z" fill="var(--yema)" stroke="var(--tinta)" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="video__copia"><strong class="video__cta" data-ui="ui">Ver fragmento</strong><span class="video__url">https://youtube.com/shorts/iilU1eFCvqE?feature=share</span></span><span class="video__flecha" aria-hidden="true">↗</span></a>
+</div>
+
+<figure class="cita">
+  <blockquote><p><em>“Pues yo creo que siempre hace bien, ¿no? A mí me hace sentir mejor. Siempre digo: ay, yo consumo productos orgánicos, y siento que me veo más fit o más sana.” <span class="cita__firma">- María José</span></em></p></blockquote>
+</figure>
+
+<div class="video">
+  <a class="video__enlace" href="https://youtube.com/shorts/-2nqqTNHLU4" target="_blank" rel="noopener noreferrer" aria-label="Ver fragmento de video en YouTube (se abre en una pestaña nueva)"><span class="video__icono" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8.5 5.5v13l10.5-6.5z" fill="var(--yema)" stroke="var(--tinta)" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="video__copia"><strong class="video__cta" data-ui="ui">Ver fragmento</strong><span class="video__url">https://youtube.com/shorts/-2nqqTNHLU4</span></span><span class="video__flecha" aria-hidden="true">↗</span></a>
+</div>
+
+<figure class="cita">
+  <blockquote><p><em>“Conocemos a algunos productores e incluso hemos ido a sus parcelas. Ahí ya tienen registros de que no usan químicos y son productores agroecológicos. Entonces, eso es lo que nos anima a consumir estos alimentos. Ciertamente, no en todos lados confías en que las cosas estén sembradas de manera sana.” <span class="cita__firma">- Lucy Barrios</span></em></p></blockquote>
+</figure>
+
+<div class="video">
+  <a class="video__enlace" href="https://youtube.com/shorts/8w7NCbtLlbI?feature=share" target="_blank" rel="noopener noreferrer" aria-label="Ver fragmento de video en YouTube (se abre en una pestaña nueva)"><span class="video__icono" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8.5 5.5v13l10.5-6.5z" fill="var(--yema)" stroke="var(--tinta)" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="video__copia"><strong class="video__cta" data-ui="ui">Ver fragmento</strong><span class="video__url">https://youtube.com/shorts/8w7NCbtLlbI?feature=share</span></span><span class="video__flecha" aria-hidden="true">↗</span></a>
+</div>
+
+<figure class="cita">
+  <blockquote><p><em>“Una cartera de huevo blanco o de marcas conocidas cuesta mucho menos que en el  súper. Pero también tengo otras proveedoras de huevo orgánico que me lo llevan a casa y me lo venden 20 pesos más caro que aquí. Entonces, al final, sí salgo con la satisfacción de haber apoyado el producto local, de ver a estos señores aquí todo el día trabajando. Me voy muy contenta y también me gusta que mis hijos lo vean” <span class="cita__firma">- Martha Gómez</span></em></p></blockquote>
+</figure>
+
+<figure class="cita">
+  <blockquote><p><em>“Sabemos que es un cultivo más natural. No sé si todo sea orgánico como tal, pero sí sé que no es como lo que encuentras normalmente en las tiendas.” <span class="cita__firma">- Paulo Ochoa</span></em></p></blockquote>
+</figure>
+
+<div class="video">
+  <a class="video__enlace" href="https://youtu.be/PAfQj117Prk" target="_blank" rel="noopener noreferrer" aria-label="Ver fragmento de video en YouTube (se abre en una pestaña nueva)"><span class="video__icono" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8.5 5.5v13l10.5-6.5z" fill="var(--yema)" stroke="var(--tinta)" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="video__copia"><strong class="video__cta" data-ui="ui">Ver fragmento</strong><span class="video__url">https://youtu.be/PAfQj117Prk</span></span><span class="video__flecha" aria-hidden="true">↗</span></a>
+</div>
+
+<p>La productora María de Jesús señala la importancia de que los consumidores sepan diferenciar entre productos orgánicos al momento de comprar.</p>
+
+<figure class="cita">
+  <blockquote><p><em>“Un consumidor que sabe, distingue perfectamente cuál es un producto orgánico y cuál no. Pero lo que sí debe exigir un consumidor es el certificado.”</em> <span class="cita__etiqueta">Audio de cita</span></p></blockquote>
+</figure>
+  </div>
+</section>
+<section class="bloque bloque--juego" id="juego" aria-label="Ejercicio interactivo: ¿cuál es el verdadero y cuál el impostor?" data-ui="minijuego">
+  <div class="flujo">
+    <p class="juego__antetitulo" data-ui="ui">Ejercicio interactivo</p>
+    <div data-minijuego></div>
+    <noscript><p class="juego__noscript">Activa JavaScript en tu navegador para jugar este ejercicio.</p></noscript>
+    <p class="juego__nota" data-ui="ui">Las pistas y los veredictos retoman datos del reportaje y de sus gráficas.</p>
+  </div>
+</section>
+<section class="bloque" id="saber" aria-labelledby="titulo-saber">
+  <div class="flujo">
+<h2 id="titulo-saber"><strong>¿Cómo saber si el huevo que compras es orgánico?</strong></h2>
+
+<p>En un mercado donde la confianza suele sustituir a la verificación, revisar el certificado se vuelve una herramienta básica para garantizar la compra de un producto orgánico.</p>
+
+<figure class="figura figura--grafica">
+  <img src="img/checklist-compra.webp" width="1400" height="788" alt="Infografía “Checklist de compra consciente”: busca el sello oficial “Orgánico México” o datos de la certificación ante Senasica en el empaque; pregunta de qué granja proviene y, si puedes, conoce al productor o la marca; compara precios y evita pagar de más sin justificación; verifica el registro en el padrón de Senasica, que se publica en la página oficial; y recuerda que diga “natural”, “de rancho” o “libre pastoreo” no significa que sea orgánico. Fuente: Senasica; entrevistas con productores, especialistas y autoridades." loading="lazy" decoding="async">
+</figure>
+
+<p>Existen distintas alternativas para elegir y consumir huevo, pero antes de comprar conviene preguntarse qué producto se está adquiriendo y cuáles son las razones para elegirlo. Si la motivación es el cuidado de la salud, el bienestar animal o el impacto ambiental, es importante conocer qué distingue a cada esquema de producción y verificar que sus características estén respaldadas por información confiable.</p>
+
+<p>El color del cascarón, por ejemplo, no determina si un huevo es orgánico. Esta característica depende de la estirpe de la gallina, no del sistema en el que se cría. Por ello, la apariencia del producto no basta para identificar sus condiciones de producción.</p>
+
+<p>Más allá de las preferencias personales, lo ideal es que las y los consumidores cuenten con información suficiente para decidir qué comprar y que las características anunciadas correspondan con el producto que reciben. En un alimento tan fundamental como el huevo, comprar de manera consciente comienza por saber qué se está eligiendo y tener la certeza de que aquello que se paga es realmente lo que se ofrece.</p>
+  </div>
+</section>
+
+<footer class="cierre">
+  <div class="flujo">
+    <p class="nota-al-pie"><em>Nota al pie: Este reportaje recabó entrevistas desde febrero a noviembre del 2026, la información documental se ha recopilado desde octubre del 2025 hasta noviembre 2026, fecha del cierre de este reportaje.</em></p>
+    <div class="cierre__acciones" data-ui="ui">
+      <span class="cierre__marca">Huevos orgánicos piratas: un engaño al consumidor</span>
+      <a class="boton-huevo cierre__boton" href="#inicio">Volver al inicio <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+  </article>
+</main>
+
+<a class="volver-arriba" href="#inicio" aria-label="Volver arriba" data-ui="ui">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V6M6 12l6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+
+<noscript><p class="aviso-noscript">Este reportaje se lee completo sin JavaScript; activa JavaScript para ver a los huevitos interactivos y el ejercicio del final.</p></noscript>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

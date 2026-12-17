@@ -1,0 +1,372 @@
+/* ==========================================================================
+   BLOQUE 2 · COMPONENTE "HUEVITO": estilos del SVG, keyframes y reacciones
+   Requiere tokens.css
+   ========================================================================== */
+
+/* ---------- Contenedor ---------- */
+.huevito {
+  --hv-size: 160px;
+  position: relative;
+  display: inline-block;
+  width: var(--hv-size);
+  aspect-ratio: 220 / 290;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.huevito:focus-visible {
+  outline: 3px dashed var(--yema);
+  outline-offset: 6px;
+  border-radius: var(--radio-m);
+}
+.huevito--xs { --hv-size: 64px; }
+.huevito--s  { --hv-size: 96px; }
+.huevito--m  { --hv-size: 140px; }
+.huevito--l  { --hv-size: clamp(130px, 22vw, 210px); }
+
+.huevito__cuerpo {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+}
+.huevito svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  animation: hv-respira 3.6s ease-in-out infinite;
+}
+
+/* ---------- Partes del SVG (clases reutilizables) ---------- */
+.hv-trazo {
+  stroke: var(--tinta);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hv-fino                 { stroke-width: 4; }
+.hv-guante .hv-trazo     { stroke-width: 3.5; }
+.hv-zapato .hv-trazo     { stroke-width: 4; }
+.hv-sin-relleno          { fill: none; }
+
+.hv-blanco               { fill: var(--huevo); }
+.hv-blanco-s             { fill: var(--huevo); stroke: none; }
+.hv-tinta                { fill: var(--tinta); }
+.hv-cuerpo-org           { fill: var(--huevo-organico); }
+.hv-cuerpo-pirata        { fill: var(--tierra); }
+.hv-cuerpo-conv          { fill: var(--huevo); }
+.hv-pasto                { fill: var(--pasto); }
+.hv-limon                { fill: var(--limon); }
+.hv-yema                 { fill: var(--yema); }
+.hv-cascara              { fill: var(--cascara); }
+.hv-brillo               { fill: none; stroke: var(--huevo); stroke-opacity: .7; stroke-width: 7; stroke-linecap: round; }
+.hv-sombra               { fill: var(--tinta); opacity: .12; }
+.hv-texto-sello          { font: 800 9px var(--fuente-titulo); fill: var(--tinta); text-anchor: middle; }
+
+/* Orígenes de transformación (fill-box = relativo a cada pieza) */
+.hv-brazo-d       { transform-box: fill-box; transform-origin: 0% 100%; }
+.hv-brazo-i       { transform-box: fill-box; transform-origin: 100% 0%; }
+.hv-sombrero      { transform-box: fill-box; transform-origin: 50% 85%; }
+.hv-parche        { transform-box: fill-box; transform-origin: 50% 0%; }
+.hv-sello,
+.hv-sello-falso   { transform-box: fill-box; transform-origin: 50% 50%; }
+.hv-ojos          { transform-box: fill-box; transform-origin: 50% 50%; animation: hv-parpadeo 5s infinite; }
+.hv-pupila        { transform-box: fill-box; transform-origin: 50% 50%; }
+
+/* ---------- Idle (vida propia) ---------- */
+.hv-saluda        { animation: hv-saludo-suave 2.4s ease-in-out infinite; }
+.hv-svg--pirata .hv-pupila { animation: hv-mirada-sospechosa 4.5s ease-in-out infinite; }
+.hv-svg--pirata .hv-sello-falso { animation: hv-tembleque 3s ease-in-out infinite; }
+
+/* ---------- Entrada elástica (squash & stretch) ----------
+   Uso: <div data-huevito="organico" data-entrada="izq|der|abajo|arriba" data-delay="300">
+   Variables: --ex / --ey = punto de partida.                                      */
+.huevito.pre .huevito__cuerpo    { opacity: 0; }
+.huevito.is-entrando .huevito__cuerpo {
+  animation: hv-entrada 1.15s both;
+  animation-timing-function: cubic-bezier(.3, .8, .4, 1);
+}
+.huevito[data-entrada="izq"]    { --ex: -55vw; --ey: 0px; }
+.huevito[data-entrada="der"]    { --ex:  55vw; --ey: 0px; }
+.huevito[data-entrada="abajo"]  { --ex: 0px;   --ey: 70vh; }
+.huevito[data-entrada="arriba"] { --ex: 0px;   --ey: -70vh; }
+
+@keyframes hv-entrada {
+  0%   { opacity: 0; transform: translate(var(--ex, 0px), var(--ey, -80px)) scale(.7, 1.35); }
+  8%   { opacity: 1; }
+  38%  { transform: translate(0, 0)      scale(1.28, .66); }
+  54%  { transform: translate(0, -34px)  scale(.88, 1.16); }
+  70%  { transform: translate(0, 0)      scale(1.12, .86); }
+  84%  { transform: translate(0, -8px)   scale(.97, 1.04); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1, 1); }
+}
+
+/* ---------- Reacción al toque / clic / teclado ---------- */
+.huevito__cuerpo.is-brinco         { animation: hv-brinco .85s var(--rebote); }
+.huevito__cuerpo.is-brinco svg     { animation: hv-meneo .85s ease-in-out; }
+
+.huevito.is-reaccion .hv-brazo-d   { animation: hv-saludo-rapido .3s ease-in-out 4; }
+.huevito.is-reaccion .hv-brazo-i   { animation: hv-brazo-arriba .9s ease-in-out; }
+.huevito.is-reaccion .hv-sello     { animation: hv-sello-gira .9s var(--elastico); }
+.huevito.is-reaccion .hv-sombrero  { animation: hv-sombrero-inclina .9s var(--rebote); }
+.huevito.is-reaccion .hv-parche    { animation: hv-parche-sube .9s ease-in-out; }
+.huevito.is-reaccion .hv-sello-falso { animation: hv-tembleque .25s linear 4; }
+.huevito.is-reaccion .hv-svg--conv .hv-pupila { animation: hv-ojos-grandes .9s ease-in-out; }
+
+@keyframes hv-brinco {
+  0%   { transform: scale(1, 1); }
+  14%  { transform: scale(1.18, .8); }
+  40%  { transform: translateY(-38px) scale(.9, 1.13) rotate(-3deg); }
+  64%  { transform: translateY(0) scale(1.14, .86) rotate(2deg); }
+  82%  { transform: translateY(-8px) scale(.97, 1.04); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes hv-meneo {
+  0%, 100% { rotate: 0deg; }
+  20% { rotate: -8deg; } 40% { rotate: 8deg; }
+  60% { rotate: -5deg; } 80% { rotate: 4deg; }
+}
+@keyframes hv-respira {
+  0%, 100% { transform: scale(1, 1); }
+  50%      { transform: scale(1.015, .985); }
+}
+@keyframes hv-parpadeo {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97%           { transform: scaleY(.08); }
+}
+@keyframes hv-saludo-suave {
+  0%, 100% { transform: rotate(-6deg); }
+  50%      { transform: rotate(10deg); }
+}
+@keyframes hv-saludo-rapido {
+  0%, 100% { transform: rotate(-14deg); }
+  50%      { transform: rotate(22deg); }
+}
+@keyframes hv-brazo-arriba {
+  0%, 100% { transform: rotate(0deg); }
+  40%, 60% { transform: rotate(-35deg); }
+}
+@keyframes hv-sello-gira {
+  0%   { transform: rotate(0) scale(1); }
+  50%  { transform: rotate(200deg) scale(1.25); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+@keyframes hv-sombrero-inclina {
+  0%, 100% { transform: rotate(0deg); }
+  35%      { transform: rotate(-16deg) translateY(-4px); }
+  70%      { transform: rotate(8deg); }
+}
+@keyframes hv-parche-sube {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  40%, 65% { transform: translateY(-18px) rotate(-22deg); }
+}
+@keyframes hv-mirada-sospechosa {
+  0%, 12%   { transform: translateX(-3px); }
+  30%, 55%  { transform: translateX(4px); }
+  70%, 100% { transform: translateX(-3px); }
+}
+@keyframes hv-tembleque {
+  0%, 100% { transform: rotate(14deg); }
+  50%      { transform: rotate(8deg) translateY(-2px); }
+}
+@keyframes hv-ojos-grandes {
+  0%, 100% { transform: scale(1); }
+  40%, 70% { transform: scale(1.7); }
+}
+
+/* ---------- Chispitas (yema) ---------- */
+.hv-chispa {
+  position: absolute;
+  z-index: 60;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  animation: hv-chispa .85s ease-out forwards;
+}
+@keyframes hv-chispa {
+  0%   { opacity: 1; transform: translate(-50%, -50%) scale(0) rotate(0); }
+  25%  { opacity: 1; transform: translate(-50%, -50%) scale(1.15) rotate(40deg); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.1) rotate(220deg); }
+}
+
+/* ---------- Globito de diálogo con dato rápido ---------- */
+.hv-globo {
+  position: absolute;
+  z-index: 70;
+  max-width: min(260px, calc(100vw - 24px));
+  padding: .6rem .8rem;
+  background: var(--blanco);
+  color: var(--tinta);
+  border: var(--borde);
+  border-radius: var(--radio-m);
+  box-shadow: 3px 3px 0 var(--tinta);
+  font: 600 .88rem/1.35 var(--fuente-texto);
+  transform: translateY(-100%);
+  transform-origin: var(--cola-x, 50%) 100%;
+  animation: hv-globo-pop .45s var(--rebote) both;
+  pointer-events: none;
+}
+.hv-globo::before { /* un acento amarillo para que sea "dato" */
+  content: "";
+  position: absolute; left: 10px; top: -9px;
+  width: 38px; height: 14px;
+  background: var(--yema);
+  border: 2px solid var(--tinta);
+  border-radius: 999px;
+}
+.hv-globo::after { /* colita */
+  content: "";
+  position: absolute; left: var(--cola-x, 50%); bottom: -11px;
+  width: 16px; height: 16px;
+  background: var(--blanco);
+  border-right: var(--borde); border-bottom: var(--borde);
+  transform: translateX(-50%) rotate(45deg);
+}
+.hv-globo.is-abajo { transform: none; }
+.hv-globo.is-abajo::after { bottom: auto; top: -11px; transform: translateX(-50%) rotate(225deg); }
+.hv-globo.is-abajo::before { display: none; }
+.hv-globo.is-saliendo { animation: hv-globo-fuera .25s ease-in forwards; }
+@keyframes hv-globo-pop {
+  from { opacity: 0; scale: .4; }
+  to   { opacity: 1; scale: 1; }
+}
+@keyframes hv-globo-fuera {
+  to { opacity: 0; scale: .8; }
+}
+
+/* ---------- Huevitos que se asoman por el borde de tarjetas / menú ----------
+   <div class="asoma asoma--derecha"><div data-huevito="pirata" class="huevito--s"></div></div>
+   Colócalo como hijo de una tarjeta con position: relative.                          */
+.asoma {
+  --hv-size: 84px;
+  position: absolute;
+  bottom: 100%;
+  width: var(--hv-size);
+  height: calc(var(--hv-size) * 290 / 220 * .5);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+.asoma--derecha   { right: 1.2rem; }
+.asoma--izquierda { left: 1.2rem; }
+.asoma--centro    { left: 50%; margin-left: calc(var(--hv-size) / -2); }
+.asoma .huevito {
+  width: 100%; /* el huevito toma el ancho de su contenedor .asoma */
+  position: absolute; top: 0; left: 0;
+  pointer-events: auto;
+  transform: translateY(110%);
+  transition: transform .7s var(--rebote);
+  transition-delay: var(--delay, 0ms);
+}
+.asoma.is-in .huevito { transform: translateY(0); }
+.asoma .huevito:hover { transform: translateY(-4px); }
+
+/* ---------- Hojitas decorativas ---------- */
+.hojas { display: block; overflow: visible; pointer-events: none; }
+.hojas .hv-trazo { stroke-width: 3; }
+.hojas g.h { transform-box: fill-box; transform-origin: 50% 100%; animation: hoja-mece 5s ease-in-out infinite; }
+.hojas > g:nth-child(2n) g.h { animation-duration: 6.4s; animation-direction: reverse; }
+@keyframes hoja-mece {
+  0%, 100% { transform: rotate(-3deg); }
+  50%      { transform: rotate(3deg); }
+}
+
+/* ==========================================================================
+   BLOQUE 2b · MINI-JUEGO "¿Cuál es el verdadero y cuál el impostor?"
+   ========================================================================== */
+.minijuego {
+  background: var(--crema-2);
+  border: var(--borde);
+  border-radius: var(--radio-l);
+  box-shadow: var(--sombra-retro);
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.minijuego__titulo { font: 800 clamp(1.3rem, 3vw, 1.8rem)/1.15 var(--fuente-titulo); margin: 0 0 .3rem; }
+.minijuego__ayuda  { margin: 0 0 1.2rem; color: var(--text-suave); }
+.minijuego__grid   { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.minijuego__estado {
+  min-height: 3.2rem; margin: 1.2rem 0 .6rem;
+  padding: .7rem 1rem; border-radius: var(--radio-m);
+  background: var(--blanco); border: 2px dashed var(--tierra);
+  font-weight: 600;
+}
+.minijuego__estado.is-ok   { background: var(--limon); border: 2px solid var(--tinta); }
+.minijuego__estado.is-casi { background: var(--yema);  border: 2px solid var(--tinta); }
+
+.carta {
+  position: relative;
+  min-height: 330px;
+  padding: 0; border: 0; background: none; font: inherit; color: inherit;
+  perspective: 900px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.carta:focus-visible { outline: 3px dashed var(--yema); outline-offset: 5px; border-radius: var(--radio-m); }
+.carta__giro {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  transition: transform .7s var(--rebote);
+}
+.carta.is-vuelta .carta__giro { transform: rotateY(180deg); }
+.carta:not(.is-vuelta):hover .carta__giro { transform: rotate(-1.5deg) translateY(-4px); }
+.carta__cara {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem;
+  padding: 1rem;
+  background: var(--blanco);
+  border: var(--borde);
+  border-radius: var(--radio-m);
+  box-shadow: 4px 4px 0 var(--tinta);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  text-align: center;
+}
+.carta__cara--atras { transform: rotateY(180deg); }
+.carta__caja {
+  font: 800 .78rem var(--fuente-titulo); letter-spacing: .08em; text-transform: uppercase;
+  background: var(--limon); border: 2px solid var(--tinta); border-radius: 999px; padding: .15rem .7rem;
+}
+.carta__misterio { width: 86px; }
+.carta__pistas { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; font-size: .9rem; text-align: left; }
+.carta__pistas li { padding-left: 1.3rem; position: relative; }
+.carta__pistas li::before {
+  content: ""; position: absolute; left: 0; top: .35em; width: .8rem; height: .8rem;
+  background: var(--yema); border: 2px solid var(--tinta); border-radius: 50%;
+}
+.carta__veredicto { font: 800 1.05rem/1.2 var(--fuente-titulo); margin: 0; }
+.carta__detalle   { font-size: .88rem; margin: 0; color: var(--text-suave); }
+.carta__insignia {
+  display: inline-block; padding: .15rem .7rem; border: 2px solid var(--tinta); border-radius: 999px;
+  font: 800 .8rem var(--fuente-titulo);
+}
+.carta--organico     .carta__cara--atras { background: color-mix(in srgb, var(--limon) 30%, var(--blanco)); }
+.carta--organico     .carta__insignia    { background: var(--limon); }
+.carta--pirata       .carta__cara--atras { background: color-mix(in srgb, var(--yema) 38%, var(--blanco)); }
+.carta--pirata       .carta__insignia    { background: var(--tierra); }
+.carta--convencional .carta__cara--atras { background: var(--blanco); }
+.carta--convencional .carta__insignia    { background: var(--crema-2); }
+.carta .huevito { pointer-events: none; }
+
+.boton-huevo {
+  font: 800 1rem var(--fuente-titulo);
+  color: var(--huevo); background: var(--pasto);
+  border: var(--borde); border-radius: 999px;
+  padding: .55rem 1.3rem; cursor: pointer;
+  box-shadow: 3px 3px 0 var(--tinta);
+  transition: transform .15s var(--rebote), box-shadow .15s;
+}
+.boton-huevo:hover  { transform: translate(-1px, -2px) rotate(-1deg); box-shadow: 5px 5px 0 var(--tinta); }
+.boton-huevo:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--tinta); }
+.boton-huevo:focus-visible { outline: 3px dashed var(--yema); outline-offset: 4px; }
+
+/* ---------- Accesibilidad: respeta "reducir movimiento" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .huevito svg, .hv-ojos, .hv-saluda, .hojas g.h,
+  .hv-svg--pirata .hv-pupila, .hv-svg--pirata .hv-sello-falso { animation: none !important; }
+  .huevito.is-entrando .huevito__cuerpo { animation: none !important; opacity: 1; }
+  .huevito__cuerpo.is-brinco, .huevito__cuerpo.is-brinco svg { animation-duration: .01s; }
+  .asoma .huevito { transition: none; }
+  .carta__giro { transition-duration: .01s; }
+}
