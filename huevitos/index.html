@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Huevos orgánicos piratas: un engaño al consumidor</title>
+  <meta name="description" content="Reportaje interactivo sobre huevos que se hacen pasar por orgánicos en Jalisco, México.">
+  <meta name="theme-color" content="#FAF6EC">
+
+  <!-- BLOQUES CSS: tokens → componente → layout de demo (este último es opcional) -->
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/huevitos.css">
+  <link rel="stylesheet" href="styles/reportaje.css">
+</head>
+<body>
+
+  <!-- ===== Barra superior + menú desplegable (con huevito que se asoma) ===== -->
+  <header class="barra-sup">
+    <div class="contenedor barra-sup__fila">
+      <div class="marca"><span>Huevos</span> piratas</div>
+      <nav class="menu" aria-label="Capítulos del reportaje">
+        <button class="boton-huevo menu__boton" type="button" aria-expanded="false" aria-controls="menu-panel">Capítulos ▾</button>
+        <div class="menu__panel" id="menu-panel">
+          <div class="asoma asoma--derecha"><div data-huevito="pirata" data-frase="¡Psst! Yo me quedo con el menú, ustedes lean."></div></div>
+          <a href="#capitulos">1 · Los capítulos</a>
+          <a href="#precios">2 · La brecha de precios</a>
+          <a href="#juego">3 · Juega: ¿quién es el impostor?</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO: los 3 huevitos entran con rebote elástico desde los bordes ===== -->
+    <section class="hero">
+      <div class="contenedor">
+        <div class="hero__textos">
+          <p class="hero__etiqueta">Reportaje interactivo · Jalisco, México</p>
+          <h1>Huevos orgánicos <mark>piratas</mark>: un engaño al consumidor</h1>
+          <p class="hero__sumario">
+            <!-- ✏️ Sustituye por el sumario real del reportaje -->
+            Texto de ejemplo: en los anaqueles de Jalisco conviven huevos con sellos que presumen ser orgánicos.
+            Algunos tienen respaldo. Otros solo tienen dibujitos verdes. Toca a los huevitos y descubre la diferencia.
+          </p>
+        </div>
+
+        <div class="hero__escena">
+          <div class="hojas-pos hojas-pos--izq" data-hojas></div>
+          <div class="hojas-pos hojas-pos--der" data-hojas></div>
+
+          <div class="huevito--l" data-huevito="organico"     data-entrada="izq"   data-hero data-delay="250"></div>
+          <div class="huevito--l" data-huevito="pirata"       data-entrada="abajo" data-hero data-delay="650"></div>
+          <div class="huevito--l" data-huevito="convencional" data-entrada="der"   data-hero data-delay="1050"></div>
+        </div>
+      </div>
+      <div class="hero__suelo" aria-hidden="true"></div>
+    </section>
+
+    <!-- ===== CAPÍTULOS: huevitos que se asoman por el borde de las tarjetas ===== -->
+    <section class="seccion" id="capitulos">
+      <div class="contenedor">
+        <h2>Los capítulos</h2>
+        <p class="seccion__intro">Texto de ejemplo. Cada tarjeta esconde un huevito curioso: tócalo.</p>
+
+        <div class="capitulos">
+          <article class="capitulo">
+            <div class="asoma asoma--derecha"><div data-huevito="organico"></div></div>
+            <span class="capitulo__num">1</span>
+            <h3>El sello que sí existe</h3>
+            <p>Título y texto de ejemplo: cómo se ve una certificación orgánica verificable.</p>
+          </article>
+
+          <article class="capitulo">
+            <div class="asoma asoma--izquierda"><div data-huevito="pirata"></div></div>
+            <span class="capitulo__num">2</span>
+            <h3>El sello de mentiritas</h3>
+            <p>Título y texto de ejemplo: señales de un empaque que solo aparenta ser orgánico.</p>
+          </article>
+
+          <article class="capitulo">
+            <div class="asoma asoma--centro"><div data-huevito="convencional"></div></div>
+            <span class="capitulo__num">3</span>
+            <h3>Quien paga de más</h3>
+            <p>Título y texto de ejemplo: el costo para el consumidor cuando el engaño funciona.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GRÁFICA DE PRECIOS ($78 vs $51 vs $31) ===== -->
+    <section class="seccion seccion--alt" id="precios">
+      <div class="contenedor">
+        <h2>La brecha de precios</h2>
+        <p class="seccion__intro">Mismo anaquel, tres precios. Toca a cada huevito para escuchar su versión.</p>
+
+        <div class="grafica" data-grafica data-revela>
+          <div class="grafica__barras" role="img"
+               aria-label="Gráfica de barras: orgánico certificado $78, orgánico pirata $51, convencional $31"></div>
+          <div class="grafica__etiquetas"></div>
+          <!-- ✏️ Ajusta la leyenda a tu dato real (unidad, fecha, fuente) -->
+          <p class="grafica__nota">Precios de referencia (MXN). Sustituye esta nota por la unidad, fecha y fuente de tu reportaje.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MINI-JUEGO ===== -->
+    <section class="seccion" id="juego">
+      <div class="contenedor">
+        <div data-minijuego></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor"><p>Reportaje interactivo · Texto de ejemplo para sustituir por créditos, fuentes y metodología.</p></div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+/* ==========================================================================
+   BLOQUE 4 · LAYOUT DE DEMO DEL REPORTAJE (reemplázalo por tu propia estructura)
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.05rem/1.6 var(--fuente-texto);
+}
+img, svg { max-width: 100%; }
+a { color: var(--pasto); }
+.contenedor { width: min(1080px, 100% - 2rem); margin-inline: auto; }
+
+/* ---------- Barra superior + menú desplegable ---------- */
+.barra-sup {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--crema) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: var(--borde);
+}
+.barra-sup__fila { display: flex; align-items: center; justify-content: space-between; padding: .6rem 0; }
+.marca { font: 800 1.05rem var(--fuente-titulo); letter-spacing: .02em; }
+.marca span { background: var(--yema); padding: 0 .35rem; border-radius: 6px; }
+.menu { position: relative; }
+.menu__boton { /* hereda .boton-huevo */ }
+.menu__panel {
+  position: absolute; right: 0; top: calc(100% + 14px);
+  min-width: 240px;
+  background: var(--blanco); border: var(--borde); border-radius: var(--radio-m);
+  box-shadow: var(--sombra-retro);
+  padding: .6rem;
+  visibility: hidden; opacity: 0; transform: translateY(-8px) scale(.96);
+  transform-origin: top right;
+  transition: opacity .2s, transform .35s var(--rebote), visibility .2s;
+}
+.menu.is-abierto .menu__panel { visibility: visible; opacity: 1; transform: none; }
+.menu__panel .asoma { --hv-size: 72px; right: 1rem; }
+.menu__panel a {
+  display: block; padding: .5rem .7rem; border-radius: var(--radio-s);
+  color: var(--tinta); text-decoration: none; font-weight: 700;
+}
+.menu__panel a:hover, .menu__panel a:focus-visible { background: var(--limon); outline: none; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  padding: clamp(2rem, 6vw, 4.5rem) 0 0;
+  background:
+    radial-gradient(60% 50% at 15% 10%, color-mix(in srgb, var(--hoja) 38%, transparent), transparent 70%),
+    radial-gradient(50% 45% at 90% 20%, color-mix(in srgb, var(--yema) 30%, transparent), transparent 70%),
+    var(--bg);
+}
+.hero__etiqueta {
+  display: inline-block; margin: 0 0 1rem; padding: .2rem .9rem;
+  background: var(--limon); border: 2px solid var(--tinta); border-radius: 999px;
+  font: 800 .8rem var(--fuente-titulo); letter-spacing: .1em; text-transform: uppercase;
+}
+.hero h1 {
+  font: 900 clamp(2.3rem, 7vw, 4.6rem)/1.02 var(--fuente-titulo);
+  margin: 0 0 1rem; letter-spacing: -.01em; max-width: 14ch;
+}
+.hero h1 mark {
+  background: linear-gradient(transparent 58%, var(--yema) 58% 92%, transparent 92%);
+  color: inherit; padding: 0 .1em;
+}
+.hero__sumario { max-width: 58ch; font-size: clamp(1.05rem, 2.3vw, 1.25rem); margin: 0 0 1.5rem; }
+.hero__textos > * { animation: sube .8s var(--rebote) both; }
+.hero__textos > :nth-child(1) { animation-delay: .15s; }
+.hero__textos > :nth-child(2) { animation-delay: .35s; }
+.hero__textos > :nth-child(3) { animation-delay: .6s; }
+@keyframes sube { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+.hero__escena {
+  position: relative; display: flex; justify-content: center; align-items: flex-end;
+  gap: clamp(.2rem, 3vw, 2.5rem);
+  margin-top: 1rem; padding-bottom: 1.2rem; min-height: 280px;
+}
+.hero__escena .hojas-pos { position: absolute; bottom: -8px; z-index: 3; width: clamp(110px, 20vw, 220px); }
+.hero__escena .hojas-pos .hojas { width: 100%; }
+.hero__escena .hojas-pos--izq { left: -1rem; }
+.hero__escena .hojas-pos--der { right: -1rem; transform: scaleX(-1); }
+.hero__escena .huevito { position: relative; z-index: 2; }
+.hero__suelo {
+  height: 26px; background: var(--pasto); border-top: var(--borde);
+  position: relative; z-index: 4;
+}
+
+/* ---------- Secciones ---------- */
+.seccion { padding: clamp(3rem, 7vw, 5.5rem) 0; }
+.seccion--alt { background: var(--crema-2); border-block: var(--borde); }
+.seccion h2 { font: 900 clamp(1.7rem, 4.5vw, 2.6rem)/1.1 var(--fuente-titulo); margin: 0 0 .6rem; }
+.seccion__intro { max-width: 60ch; margin: 0 0 2.4rem; color: var(--text-suave); }
+
+/* ---------- Tarjetas de capítulo ---------- */
+.capitulos { display: grid; gap: 3rem 1.6rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); padding-top: 3rem; }
+.capitulo {
+  position: relative;
+  background: var(--blanco); border: var(--borde); border-radius: var(--radio-m);
+  box-shadow: var(--sombra-retro);
+  padding: 1.4rem 1.3rem 1.5rem;
+  transition: transform .25s var(--rebote), box-shadow .25s;
+}
+.capitulo:hover { transform: translate(-2px, -3px) rotate(-.6deg); box-shadow: 8px 8px 0 var(--tinta); }
+.capitulo__num {
+  display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem;
+  background: var(--pasto); color: var(--huevo); border: 2px solid var(--tinta); border-radius: 50%;
+  font: 800 1rem var(--fuente-titulo); margin-bottom: .6rem;
+}
+.capitulo h3 { font: 800 1.25rem/1.2 var(--fuente-titulo); margin: 0 0 .4rem; }
+.capitulo p  { margin: 0; color: var(--text-suave); font-size: .97rem; }
+
+/* ---------- Gráfica de precios ---------- */
+.grafica { position: relative; }
+.grafica__barras {
+  display: grid; grid-template-columns: repeat(3, 1fr); align-items: end;
+  gap: clamp(.6rem, 3vw, 2rem);
+  height: 380px; padding: 0 clamp(.2rem, 2vw, 1.5rem);
+  border-bottom: var(--borde);
+}
+.barra { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.barra__huevo { z-index: 2; margin-bottom: -6px; }
+.barra__col {
+  width: min(150px, 100%);
+  height: 0;
+  background: var(--col);
+  border: var(--borde); border-bottom: 0; border-radius: var(--radio-m) var(--radio-m) 0 0;
+  box-shadow: inset 0 -10px 0 color-mix(in srgb, var(--tinta) 10%, transparent);
+  display: grid; place-items: start center; padding-top: .7rem;
+  transition: height 1.2s var(--rebote);
+}
+.grafica.is-in .barra__col { height: var(--h); }
+.barra:nth-child(2) .barra__col { transition-delay: .15s; }
+.barra:nth-child(3) .barra__col { transition-delay: .3s; }
+.barra__precio {
+  font: 900 clamp(1.3rem, 4vw, 2rem) var(--fuente-titulo);
+  background: var(--yema); border: 2px solid var(--tinta); border-radius: 12px; padding: .05rem .6rem;
+  opacity: 0; transition: opacity .4s 1s;
+}
+.grafica.is-in .barra__precio { opacity: 1; }
+.grafica__etiquetas {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(.6rem, 3vw, 2rem);
+  padding: .8rem clamp(.2rem, 2vw, 1.5rem) 0; text-align: center; font-weight: 700; font-size: .95rem;
+}
+.grafica__nota { margin: 1rem 0 0; font-size: .85rem; color: var(--text-suave); text-align: center; }
+
+/* ---------- Pie ---------- */
+.pie { background: var(--tinta); color: var(--crema); padding: 2rem 0; font-size: .9rem; }
+.pie p { margin: 0; }
+
+/* ---------- Texto ayudante ---------- */
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 560px) {
+  .grafica__barras { height: 320px; }
+  .hero__escena { min-height: 220px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__textos > * { animation: none; }
+  .barra__col, .barra__precio, .menu__panel { transition: none; }
+  html { scroll-behavior: auto; }
+}
