@@ -68,8 +68,7 @@ export function huevitoOrganico() {
   <g class="hv-ojos">${ojo(80, 100)}${ojo(120, 100)}</g>
   <path class="hv-trazo hv-sin-relleno hv-fino" d="M66 78Q80 69 94 77"/>
   <path class="hv-trazo hv-sin-relleno hv-fino" d="M106 77Q120 69 134 78"/>
-  <path class="hv-trazo hv-tinta" d="M76 126Q100 162 124 126Q100 134 76 126Z" style="stroke-width:4"/>
-  <path class="hv-cascara" d="M91 139Q100 135 109 139Q100 147 91 139Z"/>
+  <path class="hv-trazo hv-sin-relleno" d="M76 128Q100 154 124 128" style="stroke-width:4"/>
 
   <g class="hv-sello">
     <circle class="hv-trazo hv-pasto" cx="100" cy="190" r="23"/>
@@ -115,9 +114,8 @@ export function huevitoPirata() {
     <ellipse class="hv-trazo hv-tinta" cx="80" cy="104" rx="16" ry="18" transform="rotate(-10 80 104)"/>
   </g>
 
-  <!-- sonrisa pícara + diente de oro (amarillo yema) -->
-  <path class="hv-trazo hv-tinta" d="M84 138Q104 150 128 128Q112 154 84 138Z" style="stroke-width:3.5"/>
-  <rect class="hv-trazo hv-yema" x="114.5" y="134" width="6.5" height="7" rx="1.6" style="stroke-width:1.8"/>
+  <!-- sonrisa feliz de un solo trazo -->
+  <path class="hv-trazo hv-sin-relleno" d="M82 130Q104 154 128 130" style="stroke-width:4"/>
 
   <!-- sombrero pirata con calavera caricaturesca -->
   <g class="hv-sombrero">
@@ -156,8 +154,7 @@ export function huevitoConvencional() {
   </g>
   <path class="hv-trazo hv-sin-relleno hv-fino" d="M62 66Q80 52 98 66"/>
   <path class="hv-trazo hv-sin-relleno hv-fino" d="M102 66Q120 52 138 66"/>
-  <ellipse class="hv-trazo hv-tinta" cx="100" cy="146" rx="9" ry="12" style="stroke-width:4"/>
-  <path class="hv-sin-relleno" d="M94 149Q100 154 106 149" style="stroke:var(--cascara);stroke-width:3;stroke-linecap:round"/>
+  <path class="hv-trazo hv-sin-relleno" d="M76 132Q100 158 124 132" style="stroke-width:4"/>
 </svg>`;
 }
 
